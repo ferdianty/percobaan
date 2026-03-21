@@ -1,3 +1,4 @@
+
 <?php
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -9,7 +10,7 @@ return new class extends Migration {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('category'); // Lukisan, Digital Art, Kriya, Tekstil
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();// Lukisan, Digital Art, Kriya, Tekstil
             $table->string('medium')->nullable();
             $table->integer('price')->default(0);
             $table->string('image')->nullable();

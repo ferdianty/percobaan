@@ -1,79 +1,137 @@
 @extends('layouts.app')
-@section('title', 'Gandeng Tangan — Marketplace Karya Seni Disabilitas')
+
+@section('title', 'Home - GandengTangan')
 
 @section('content')
-{{-- HERO --}}
-<section class="relative overflow-hidden" style="background: linear-gradient(135deg, #0d9488, #0f766e)">
-    <div class="max-w-7xl mx-auto px-4 py-20 md:py-32">
-        <div class="max-w-2xl text-white">
-            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-sm mb-4">✨ Platform Seni Inklusif</span>
-            <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-                Karya Luar Biasa dari<br>Tangan <span class="text-amber-300">Istimewa</span>
-            </h1>
-            <p class="text-lg text-white/80 mb-8">
-                Gandeng Tangan menghubungkan karya seni autentik anak-anak disabilitas Indonesia dengan dunia profesional.
-            </p>
-            <div class="flex gap-4">
-                <a href="{{ route('gallery') }}" class="px-6 py-3 bg-white text-teal-700 font-semibold rounded-full hover:bg-gray-100 transition">
-                    Jelajahi Galeri
-                </a>
-                <a href="{{ route('about') }}" class="px-6 py-3 border border-white/40 text-white font-semibold rounded-full hover:bg-white/10 transition">
-                    Tentang Kami
-                </a>
+<div class="container page">
+    {{-- HERO --}}
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-left">
+                <div class="pill">
+                    <span class="dot"></span>
+                    FEATURED ARTIST SARAH 12
+                </div>
+
+                <h1 class="hero-title">
+                    Creativity<br>
+                    Without <span class="accent">Limits</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Empower children with disabilities through our inclusive marketplace.
+                    Discover unique artworks and support young creators directly.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#" class="btn btn-primary">Start Empowering <span class="arrow">→</span></a>
+                    <a href="#" class="btn btn-ghost"><span class="play">▶</span> Watch Their Story</a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-illustration" role="img" aria-label="Ilustrasi anak melukis (placeholder)">
+                    <div class="illustration-center">
+                        <div class="illustration-emoji">🎨</div>
+                        <div class="illustration-text">Hero Illustration</div>
+                        <div class="illustration-note">Nanti diganti gambar asli</div>
+                    </div>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-row">
+                        <div class="mini-thumb">🖼️</div>
+                        <div class="mini-meta">
+                            <div class="mini-title">“Colors of Joy”</div>
+                            <div class="mini-sub">By Sarah 12yo</div>
+                        </div>
+                        <div class="mini-price">$120.00</div>
+                    </div>
+                    <div class="mini-actions">
+                        <a href="#" class="mini-link">View Art</a>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-{{-- STATS --}}
-<section class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div>
-            <div class="text-3xl font-bold text-teal-600">{{ $stats['products'] }}+</div>
-            <div class="text-sm text-gray-500 mt-1">Karya Tersedia</div>
+    {{-- STATS --}}
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">◎</div>
+            <div>
+                <div class="stat-value">1,200+</div>
+                <div class="stat-label">Works Sold</div>
+            </div>
         </div>
-        <div>
-            <div class="text-3xl font-bold text-teal-600">{{ $stats['artists'] }}+</div>
-            <div class="text-sm text-gray-500 mt-1">Seniman Berbakat</div>
+        <div class="stat-card">
+            <div class="stat-icon">◎</div>
+            <div>
+                <div class="stat-value">350+</div>
+                <div class="stat-label">Artists Joined</div>
+            </div>
         </div>
-        <div>
-            <div class="text-3xl font-bold text-teal-600">{{ $stats['orgs'] }}</div>
-            <div class="text-sm text-gray-500 mt-1">Organisasi Mitra</div>
+        <div class="stat-card">
+            <div class="stat-icon">◎</div>
+            <div>
+                <div class="stat-value">$50k+</div>
+                <div class="stat-label">Revenue Generated</div>
+            </div>
         </div>
-        <div>
-            <div class="text-3xl font-bold text-teal-600">{{ $stats['sold'] }}</div>
-            <div class="text-sm text-gray-500 mt-1">Karya Terjual</div>
-        </div>
-    </div>
-</section>
+    </section>
 
-{{-- FEATURED PRODUCTS --}}
-@if($featured->count() > 0)
-<section class="py-16">
-    <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-2xl font-bold mb-8">Karya Pilihan</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            @foreach($featured as $product)
-                @include('components.product-card', ['product' => $product])
-            @endforeach
+    {{-- CATEGORIES --}}
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2 class="section-title">Explore Talent by Category</h2>
+                <p class="section-subtitle">Find the perfect piece that speaks to you.</p>
+            </div>
+            <a href="#" class="section-link">View All Categories →</a>
         </div>
-    </div>
-</section>
-@endif
 
-{{-- PARTNERS --}}
-<section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-2xl font-bold text-center mb-8">Organisasi Mitra</h2>
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-            @foreach($organizations as $org)
-                <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition">
-                    <div class="text-3xl mb-2">{{ $org->icon }}</div>
-                    <div class="font-semibold text-sm">{{ $org->name }}</div>
-                    <div class="text-xs text-gray-400 mt-1">{{ $org->artists_count }} seniman</div>
-                </div>
-            @endforeach
+        <div class="cards-4">
+            <a href="#" class="cat-card">
+                <div class="cat-img"><span class="cat-emoji">🖌️</span></div>
+                <div class="cat-name">Painting</div>
+                <div class="cat-desc">Vibrant expressions on canvas</div>
+            </a>
+
+            <a href="#" class="cat-card">
+                <div class="cat-img"><span class="cat-emoji">🏺</span></div>
+                <div class="cat-name">Crafts</div>
+                <div class="cat-desc">Handmade sculptures & pottery</div>
+            </a>
+
+            <a href="#" class="cat-card">
+                <div class="cat-img"><span class="cat-emoji">💻</span></div>
+                <div class="cat-name">Digital Services</div>
+                <div class="cat-desc">Graphic design & illustrations</div>
+            </a>
+
+            <a href="#" class="cat-card">
+                <div class="cat-img"><span class="cat-emoji">🎻</span></div>
+                <div class="cat-name">Music</div>
+                <div class="cat-desc">Original compositions & audio</div>
+            </a>
         </div>
-    </div>
-</section>
+    </section>
+
+    {{-- NEWSLETTER --}}
+    <section class="newsletter">
+        <div class="newsletter-grid">
+            <div>
+                <h3 class="newsletter-title">Join the Movement</h3>
+                <p class="newsletter-sub">
+                    Subscribe to our newsletter to receive updates on new artists, upcoming exhibitions, and impact reports.
+                </p>
+            </div>
+
+            <form class="newsletter-form" method="post" action="#">
+                <input class="newsletter-input" type="email" placeholder="Enter your email address" required>
+                <button class="btn btn-primary newsletter-btn" type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+</div>
 @endsection
