@@ -1,36 +1,34 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Product;
 use App\Models\Artist;
+use App\Models\Category;
+use App\Models\Organization;
+use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $user = $request->user();
-        $orgId = $user->organization_id;
+        $stats = [
+            'users' => User::count(),
+            'organizations' => Organization::count(),
+            'artists' => Artist::count(),
+            'categories' => Category::count(),
+            'products' => Product::count(),
+            'featured_products' => Product::where('is_featured', true)->count(),
+            'sold_products' => Product::where('is_sold', true)->count(),
+        ];
 
-        if ($user->role === 'super_admin') {
-            $stats = [
-                'products' => Product::count(),
-                'artists'  => Artist::count(),
-                'sold'     => Product::where('is_sold', true)->count(),
-            ];
-            $recentProducts = Product::with('artist.organization')->latest()->take(10)->get();
-        } else {
-            $stats = [
-                'products' => Product::whereHas('artist', fn($q) => $q->where('organization_id', $orgId))->count(),
-                'artists'  => Artist::where('organization_id', $orgId)->count(),
-                'sold'     => Product::whereHas('artist', fn($q) => $q->where('organization_id', $orgId))->where('is_sold', true)->count(),
-            ];
-            $recentProducts = Product::with('artist')
-                ->whereHas('artist', fn($q) => $q->where('organization_id', $orgId))
-                ->latest()->take(10)->get();
-        }
+        $latestProducts = Product::with(['artist', 'category'])
+            ->latest()
+            ->limit(8)
+            ->get();
 
-        return view('admin.dashboard', compact('stats', 'recentProducts'));
+        return view('admin.dashboard', compact('stats', 'latestProducts'));
     }
 }

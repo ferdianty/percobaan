@@ -23,6 +23,11 @@ class Product extends Model
         return $this->belongsTo(Artist::class);
     }
 
+    public function category()
+    {
+        return $this->belongsTo(\App\Models\Category::class);
+    }
+
     public function getFormattedPriceAttribute(): string
     {
         return 'Rp ' . number_format($this->price, 0, ',', '.');

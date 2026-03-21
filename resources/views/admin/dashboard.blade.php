@@ -1,57 +1,125 @@
 @extends('layouts.admin')
-@section('title', 'Dashboard')
+
+@section('title', 'Dashboard Admin - GandengTangan')
+@section('page_title', 'Dashboard')
+@section('page_subtitle', 'Ringkasan data marketplace inklusif')
 
 @section('content')
-<h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+    <section class="admin-cards">
+        <div class="admin-stat">
+            <div class="admin-stat-icon">👤</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['users'] }}</div>
+                <div class="admin-stat-label">Users</div>
+            </div>
+        </div>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-    <div class="bg-white rounded-xl p-6 shadow-sm">
-        <div class="text-3xl font-bold text-teal-600">{{ $stats['products'] }}</div>
-        <div class="text-sm text-gray-500 mt-1">Total Produk</div>
-    </div>
-    <div class="bg-white rounded-xl p-6 shadow-sm">
-        <div class="text-3xl font-bold text-teal-600">{{ $stats['artists'] }}</div>
-        <div class="text-sm text-gray-500 mt-1">Total Seniman</div>
-    </div>
-    <div class="bg-white rounded-xl p-6 shadow-sm">
-        <div class="text-3xl font-bold text-amber-500">{{ $stats['sold'] }}</div>
-        <div class="text-sm text-gray-500 mt-1">Karya Terjual</div>
-    </div>
-</div>
+        <div class="admin-stat">
+            <div class="admin-stat-icon">🏫</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['organizations'] }}</div>
+                <div class="admin-stat-label">Organizations</div>
+            </div>
+        </div>
 
-<div class="bg-white rounded-xl shadow-sm">
-    <div class="p-6 border-b">
-        <h2 class="font-bold">Produk Terbaru</h2>
-    </div>
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 text-left">
-                <tr>
-                    <th class="px-6 py-3">Judul</th>
-                    <th class="px-6 py-3">Kategori</th>
-                    <th class="px-6 py-3">Seniman</th>
-                    <th class="px-6 py-3">Harga</th>
-                    <th class="px-6 py-3">Status</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y">
-                @foreach($recentProducts as $product)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-3 font-medium">{{ $product->title }}</td>
-                        <td class="px-6 py-3 text-gray-500">{{ $product->category }}</td>
-                        <td class="px-6 py-3 text-gray-500">{{ $product->artist->name }}</td>
-                        <td class="px-6 py-3">{{ $product->formatted_price }}</td>
-                        <td class="px-6 py-3">
-                            @if($product->is_sold)
-                                <span class="bg-red-50 text-red-600 px-2 py-0.5 rounded text-xs">Terjual</span>
+        <div class="admin-stat">
+            <div class="admin-stat-icon">🎨</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['artists'] }}</div>
+                <div class="admin-stat-label">Artists</div>
+            </div>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-icon">🗂️</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['categories'] }}</div>
+                <div class="admin-stat-label">Categories</div>
+            </div>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-icon">🛍️</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['products'] }}</div>
+                <div class="admin-stat-label">Products</div>
+            </div>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-icon">⭐</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['featured_products'] }}</div>
+                <div class="admin-stat-label">Featured</div>
+            </div>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-icon">✅</div>
+            <div>
+                <div class="admin-stat-value">{{ $stats['sold_products'] }}</div>
+                <div class="admin-stat-label">Sold</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <div class="admin-section-head">
+            <h2 class="admin-h2">Produk Terbaru</h2>
+            <a class="admin-small-link" href="#">Kelola Produk →</a>
+        </div>
+
+        <div class="admin-table">
+            <div class="admin-table-head">
+                <div>Produk</div>
+                <div>Kategori</div>
+                <div>Artist</div>
+                <div>Harga</div>
+                <div>Status</div>
+            </div>
+
+            @forelse ($latestProducts as $p)
+                <div class="admin-table-row">
+                    <div class="admin-prod">
+                        <div class="admin-prod-thumb">
+                            @if($p->image)
+                                <img src="{{ asset($p->image) }}" alt="{{ $p->title }}">
                             @else
-                                <span class="bg-green-50 text-green-600 px-2 py-0.5 rounded text-xs">Tersedia</span>
+                                🖼️
                             @endif
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-</div>
+                        </div>
+                        <div class="admin-prod-meta">
+                            <div class="admin-prod-title">{{ $p->title }}</div>
+                            <div class="admin-prod-sub">ID: {{ $p->id }} • {{ $p->created_at->format('d M Y') }}</div>
+                        </div>
+                    </div>
+
+                    <div class="admin-pill">
+                        {{ $p->category->name ?? '-' }}
+                    </div>
+
+                    <div>{{ $p->artist->name ?? '-' }}</div>
+
+                    <div class="admin-price">
+                        Rp {{ number_format($p->price, 0, ',', '.') }}
+                    </div>
+
+                    <div class="admin-badges">
+                        @if($p->is_featured)
+                            <span class="badge badge-featured">Featured</span>
+                        @endif
+                        @if($p->is_sold)
+                            <span class="badge badge-sold">Sold</span>
+                        @else
+                            <span class="badge badge-available">Available</span>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="admin-empty">
+                    Belum ada produk. Jalankan seeder atau tambahkan produk dari menu Products.
+                </div>
+            @endforelse
+        </div>
+    </section>
 @endsection
