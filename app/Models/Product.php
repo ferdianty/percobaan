@@ -9,9 +9,16 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title', 'category', 'medium', 'price', 'image',
-        'description', 'is_sold', 'is_featured', 'artist_id',
-    ];
+    'title',
+    'category_id',
+    'medium',
+    'price',
+    'image',
+    'description',
+    'is_sold',
+    'is_featured',
+    'artist_id',
+];
 
     protected $casts = [
         'is_sold' => 'boolean',

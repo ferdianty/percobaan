@@ -1,9 +1,11 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Product;
 use App\Models\Artist;
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,7 +15,7 @@ class ProductController extends Controller
     {
         $user = $request->user();
 
-        $query = Product::with('artist.organization');
+        $query = Product::with(['category', 'artist.organization']);
 
         if ($user->role !== 'super_admin') {
             $query->whereHas('artist', fn($q) => $q->where('organization_id', $user->organization_id));
@@ -32,7 +34,7 @@ class ProductController extends Controller
             ? Artist::with('organization')->get()
             : Artist::where('organization_id', $user->organization_id)->get();
 
-        $categories = ['Lukisan', 'Digital Art', 'Kriya', 'Tekstil'];
+        $categories = Category::orderBy('sort_order')->orderBy('name')->get();
 
         return view('admin.products.create', compact('artists', 'categories'));
     }
@@ -41,7 +43,7 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'title'       => 'required|string|max:255',
-            'category'    => 'required|in:Lukisan,Digital Art,Kriya,Tekstil',
+            'category_id' => 'required|exists:categories,id',
             'medium'      => 'nullable|string|max:255',
             'price'       => 'required|integer|min:0',
             'description' => 'nullable|string',
@@ -66,7 +68,7 @@ class ProductController extends Controller
             ? Artist::with('organization')->get()
             : Artist::where('organization_id', $user->organization_id)->get();
 
-        $categories = ['Lukisan', 'Digital Art', 'Kriya', 'Tekstil'];
+        $categories = Category::orderBy('sort_order')->orderBy('name')->get();
 
         return view('admin.products.edit', compact('product', 'artists', 'categories'));
     }
@@ -75,7 +77,7 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'title'       => 'required|string|max:255',
-            'category'    => 'required|in:Lukisan,Digital Art,Kriya,Tekstil',
+            'category_id' => 'required|exists:categories,id',
             'medium'      => 'nullable|string|max:255',
             'price'       => 'required|integer|min:0',
             'description' => 'nullable|string',
